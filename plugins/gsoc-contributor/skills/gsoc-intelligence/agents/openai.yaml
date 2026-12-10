@@ -1,4 +1,4 @@
 interface:
   display_name: "GSoC Intelligence"
-  short_description: "Coordinate GSoC research, contributions, and follow-up"
-  default_prompt: "Use $gsoc-intelligence to make a GSoC contribution plan, starting from my current skills and target projects."
+  short_description: "Plan or resume a GSoC contribution from saved evidence"
+  default_prompt: "Use $gsoc-intelligence to choose my next GSoC contribution step. Reuse existing research if I have a workspace."

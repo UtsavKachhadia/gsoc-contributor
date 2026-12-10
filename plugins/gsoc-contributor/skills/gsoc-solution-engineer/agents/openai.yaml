@@ -1,4 +1,4 @@
 interface:
   display_name: "GSoC Solution Engineer"
-  short_description: "Reproduce, diagnose, implement, and verify a fix"
-  default_prompt: "Use $gsoc-solution-engineer to reproduce this bug, show the root cause, and make the smallest verified local patch."
+  short_description: "Prove the cause, patch the issue, verify the behavior"
+  default_prompt: "Use $gsoc-solution-engineer to reproduce the issue on the base revision and show me the before-and-after evidence for the smallest local fix."

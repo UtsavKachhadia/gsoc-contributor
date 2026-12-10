@@ -6,6 +6,7 @@ import json
 import os
 import re
 import sqlite3
+from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError
@@ -128,41 +129,55 @@ def watchlist(config):
             yield key, value
 
 
-def store_changes(database, sampled, started_at):
+def compare_sources(state, sampled, started_at, advance):
     output = {"baseline": [], "changes": []}
-    with sqlite3.connect(database, timeout=15) as state:
+    for source, summary, items in sampled:
+        previous = state.execute("SELECT checked_at, summary, seen FROM watched WHERE source = ?",
+                                 (source,)).fetchone()
+        if previous and previous[0] >= started_at:
+            continue
+        seen = set(json.loads(previous[2])) if previous else set()
+        changes = []
+        for item in items:
+            if item["id"] not in seen:
+                changes.append(item)
+                seen.add(item["id"])
+        if previous:
+            earlier = json.loads(previous[1])
+            changed_fields = {key: {"before": earlier.get(key), "after": summary[key]}
+                              for key in summary if earlier.get(key) != summary[key]}
+            if changed_fields or changes:
+                output["changes"].append({"source": source, "fields": changed_fields, "events": changes})
+        else:
+            output["baseline"].append(source)
+        if advance:
+            state.execute("INSERT OR REPLACE INTO watched VALUES (?, ?, ?, ?)",
+                          (source, started_at, json.dumps(summary), json.dumps(sorted(seen))))
+    return output
+
+
+def store_changes(database, sampled, started_at, preview=False):
+    if preview:
+        if not database.exists():
+            return {"baseline": [source for source, _, _ in sampled], "changes": []}
+        uri = database.resolve().as_uri() + "?mode=ro"
+        with closing(sqlite3.connect(uri, uri=True, timeout=15)) as state:
+            state.execute("BEGIN")
+            return compare_sources(state, sampled, started_at, advance=False)
+
+    with closing(sqlite3.connect(database, timeout=15)) as state, state:
         state.execute("""CREATE TABLE IF NOT EXISTS watched (
             source TEXT PRIMARY KEY, checked_at TEXT NOT NULL, summary TEXT NOT NULL, seen TEXT NOT NULL
         )""")
         state.execute("BEGIN IMMEDIATE")
-        for source, summary, items in sampled:
-            previous = state.execute("SELECT checked_at, summary, seen FROM watched WHERE source = ?",
-                                     (source,)).fetchone()
-            if previous and previous[0] >= started_at:
-                continue
-            seen = set(json.loads(previous[2])) if previous else set()
-            changes = []
-            for item in items:
-                if item["id"] not in seen:
-                    changes.append(item)
-                    seen.add(item["id"])
-            if previous:
-                earlier = json.loads(previous[1])
-                changed_fields = {key: {"before": earlier.get(key), "after": summary[key]}
-                                  for key in summary if earlier.get(key) != summary[key]}
-                if changed_fields or changes:
-                    output["changes"].append({"source": source, "fields": changed_fields, "events": changes})
-            else:
-                output["baseline"].append(source)
-            state.execute("INSERT OR REPLACE INTO watched VALUES (?, ?, ?, ?)",
-                          (source, started_at, json.dumps(summary), json.dumps(sorted(seen))))
-    return output
+        return compare_sources(state, sampled, started_at, advance=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--watchlist", type=Path, required=True)
     parser.add_argument("--state", type=Path, required=True, help="persistent SQLite file")
+    parser.add_argument("--preview", action="store_true", help="show changes without advancing saved state")
     args = parser.parse_args()
     try:
         targets = list(dict.fromkeys(watchlist(json.loads(args.watchlist.read_text(encoding="utf-8")))))
@@ -188,10 +203,12 @@ def main():
             detail = f"HTTP {error.code}" if isinstance(error, HTTPError) else str(error)
             errors.append({"source": source, "error": detail})
     try:
-        result = store_changes(args.state, samples, started) if samples else {"baseline": [], "changes": []}
+        result = (store_changes(args.state, samples, started, preview=args.preview)
+                  if samples else {"baseline": [], "changes": []})
     except sqlite3.Error as error:
         parser.error(f"cannot update monitor state: {error}")
-    print(json.dumps({"checked_at": started, **result, "errors": errors}, indent=2))
+    mode = "preview" if args.preview else "record"
+    print(json.dumps({"checked_at": started, "mode": mode, **result, "errors": errors}, indent=2))
     return 1 if errors else 0
 
 

@@ -36,6 +36,18 @@ def initialize(root):
     root.mkdir(parents=True, exist_ok=True)
     (root / "reports").mkdir(exist_ok=True)
     files = {name: template(*table) for name, table in TRACKERS.items()}
+    files["handoff.md"] = """# Contribution handoff
+
+## Current goal and stage
+
+## Last verified decision and date
+
+## Evidence links
+
+## Next action
+
+## Blockers or unresolved questions
+"""
     files["watchlist.json"] = json.dumps({
         "repositories": [], "issues": [], "pull_requests": [], "announcement_feeds": [],
     }, indent=2) + "\n"

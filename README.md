@@ -37,11 +37,15 @@ codex plugin add gsoc-contributor@gsoc-contributor-tools
 
 Example prompt: “Use `$gsoc-org-scout` to compare three projects for GSoC 2027. I'm stronger in Python and learning Rust. Give me a primary and backup, verify historical participation, and tell me which checkout I could realistically test this weekend.”
 
-Use `$gsoc-intelligence` to initialize a private project workspace and retain org, issue, contact, PR, and research records. The monitor seeds a local baseline and reports changes between checks. Background monitoring requires an available scheduler and shared access to that state. Ask for a cadence and notification conditions when you want a recurring check.
+Use `$gsoc-intelligence` to initialize a private project workspace and retain org, issue, contact, PR, and research records. The workspace handoff records the last verified decision and next action. The monitor seeds a local baseline and reports changes between checks. Ask for a preview to check updates without advancing that baseline. Background monitoring requires an available scheduler and shared access to that state. Specify a cadence and notification conditions to request a recurring check.
 
 ### Requirements
 
 The collectors use Python 3 and public GSoC and GitHub endpoints. GitHub collectors can use an optional `GH_TOKEN` or `GITHUB_TOKEN` to raise API limits. The workflow also supports the GitHub tools available in Codex. Local builds need Git and the upstream toolchain. External posting and PR publication require the user's explicit request and a supported authenticated connection.
+
+## Development
+
+Run the collector regression checks with `python -m unittest discover -s tests -v`. Use [the evaluation scenarios](evals/scenarios.json) to test skill selection and output in fresh Codex conversations. [Design notes](docs/design-notes.md) explain the sources and how their patterns were applied.
 
 This is an independent community tool. Google Summer of Code is a program run by Google.
 

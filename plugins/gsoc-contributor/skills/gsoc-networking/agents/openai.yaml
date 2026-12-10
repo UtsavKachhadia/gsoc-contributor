@@ -1,4 +1,4 @@
 interface:
   display_name: "GSoC Networking"
-  short_description: "Find useful conversations and draft tailored outreach"
-  default_prompt: "Use $gsoc-networking to find a discussion I can contribute to and draft one message based on my actual technical work."
+  short_description: "Draft one useful message for the right project thread"
+  default_prompt: "Use $gsoc-networking to find the right place to share my test result and write one specific technical question."

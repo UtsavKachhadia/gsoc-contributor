@@ -1,4 +1,4 @@
 interface:
   display_name: "GSoC Monitor"
-  short_description: "Track new issues, PR feedback, and announcements"
-  default_prompt: "Use $gsoc-monitor to check my watchlist and tell me what changed and what needs a response."
+  short_description: "Check what changed without losing unread updates"
+  default_prompt: "Use $gsoc-monitor to preview my watchlist changes without marking anything seen, then tell me which new items need action."

@@ -1,19 +1,15 @@
 ---
 name: gsoc-issue-hunter
-description: Find viable GitHub contribution issues across labels and unlabeled discussions. Check claim history, assignments, linked PRs, overlapping work, scope, likely files and tests, and project signals that inform likely acceptance. Use after selecting target repos or when triaging a specific issue.
+description: Find or vet a first contribution issue in a selected GitHub repository. Search labeled and unlabeled work, check ownership and matching PRs, then estimate scope, file locations, testing effort, and maintainer support. Use for choosing a ticket or asking whether a specific issue is still worth working on.
 ---
 
-# GSoC issue hunter
+# Find a contribution-sized issue
 
-1. **Find candidates.** Use the repo shortlist and the contributor's language, time, OS and tooling. Combine newcomer labels with unassigned bugs, docs gaps, reproducible reports, migration tasks, recent contributor discussions, and keywords from the ideas or release pages. Ask for no extra input if existing context supports a reasonable search.
-2. **Collect ownership evidence.** Run the bundled collector against each promising public GitHub repo. Resolve the script path relative to this skill. It samples issue timelines and open PR references. For shortlisted candidates, open the entire relevant thread and the GitHub Development panel, verify recent claims or maintainer decisions, and search open/draft PR titles and diffs for the bug or component. An issue being unassigned proves only the absence of a formal assignee. If API reads are incomplete or inaccessible, verify with a connector or public project pages.
-3. **Assess actual work.** Read acceptance criteria, recent maintainer comments, contributor and AI policies, and analogous merged or rejected patches. Locate the likely entry point and one existing test file or docs target using the repo tree at a named revision. Estimate scope and explain why the repo would accept this change, what might block it, and what could falsify the estimate. Use easy/medium/stretch with estimated hours and confidence. Avoid acceptance percentages.
-4. **Make a recommendation.** Give the user up to the requested number of leads, sorted by evidence that the work is wanted, availability, fit, and validation effort. For each include the issue, state, assignee/claim/PR evidence, file links, likely failing test or docs validation, effort, first action and date checked. Show excluded candidates only when their exclusion changes the decision. Recommend one issue and one backup where the evidence supports each.
-5. **Hand off.** Pass the canonical issue and repo URLs, base branch/revision, exact issue criteria, suspected paths, open questions, and claim rules to `gsoc-repo-intelligence`. On request, update the issue backlog keyed by canonical URL, preserving manual fields.
+Start with the canonical repo, contributor's level, and time budget. When the user only has an organization shortlist, resolve its project repos or use `gsoc-org-scout`. For a supplied issue URL, go straight to verification.
 
-```sh
-python scripts/issue_hunter.py --repo OWNER/REPO --keyword "windows" --keyword "documentation" --limit 8
-python scripts/issue_hunter.py --repo OWNER/REPO --issue 123
-```
+1. **Discover across paths.** Try repo-specific newcomer labels, recent unassigned issues, and keywords from releases, missing docs, or recurring support questions. Use the [GitHub collection recipe](references/collection.md) for repeatable scans. Keep a small candidate pool so there is time to inspect individual evidence.
+2. **Verify ownership.** Read the linked issue, maintainer decisions, recent claim and release comments, current assignees, and Development links. Check open and draft PRs for overlaps in behavior or files even if the issue number is missing. A comment can be tentative or withdrawn, and a PR link can be an incidental reference. Record the specific evidence and status **available on checked evidence**, **ask first**, **in progress**, or **unknown**.
+3. **Verify that the change is wanted and testable.** Find a project-endorsed expected behavior or a comparable recent decision. Follow the symptoms to a likely file and check, using source links pinned to a ref. Distinguish paths you inspected from leads. Estimate effort including setup, and name the evidence that would change the estimate. Use likely acceptance signals such as maintainer agreement, a recent analogous merge, and a narrow testable change. Avoid acceptance odds.
+4. **Recommend one issue and a backup when justified.** An issue needs a viable approach, an availability check, and a focused validation path to enter the actionable shortlist. If none meet that bar, name the most promising unanswered question and where to verify it.
 
-The report contains heuristics for claim language and explicit PR references. Resolve stale or withdrawn claims and incidental mentions by reading context. Use the project’s process when an issue requires assignment. For security-related issues, keep work within defensive code review and remediation.
+Return the issue URL, checked date, scope, ownership evidence, acceptance signals, likely paths, check, effort range, and first action. Pass the chosen URL, verified branch or ref, target behavior, and outstanding questions to `gsoc-repo-intelligence`. Save backlog updates only in the user's active workspace. For security work, keep the analysis within defensive review and remediation.

@@ -1,4 +1,4 @@
 interface:
   display_name: "GSoC Repository Intelligence"
-  short_description: "Read the code and tests before making changes"
-  default_prompt: "Use $gsoc-repo-intelligence to teach me the execution path behind this issue and show me exactly how I would test a fix."
+  short_description: "Trace a real code path and find its smallest test"
+  default_prompt: "Use $gsoc-repo-intelligence to walk me through one concrete input in this issue, then give me the exact upstream command to test it."

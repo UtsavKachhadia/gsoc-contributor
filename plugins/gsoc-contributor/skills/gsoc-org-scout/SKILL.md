@@ -1,25 +1,21 @@
 ---
 name: gsoc-org-scout
-description: Discover and rank Google Summer of Code mentoring organizations and their projects using year-by-year participation, code and setup evidence, newcomer competition, observed maintainer responsiveness, and contributor fit. Use for GSoC organization shortlists or comparing organizations before choosing a repository. Hand off individual issue investigation to gsoc-issue-hunter.
+description: Compare or shortlist Google Summer of Code organizations and subprojects when choosing where to contribute. Check program-year status, participation history, stack and setup fit, observed maintainer response, and competition for newcomer work. Use before a target repository has been chosen.
 ---
 
-# GSoC organization scout
+# Choose a GSoC project
 
-Give the contributor a primary target, a backup, and a first action for each. A mentoring organization can manage several independent projects. Rank **organization + project + verified repo** and state which level each claim applies to.
+Start with the requested program year, existing languages, OS, time budget, and interests. Take reversible assumptions from the conversation or private workspace and state the ones that could change the ranking. If a repository is already chosen and the user wants individual tickets, use `gsoc-issue-hunter`.
 
-1. **Set the search criteria.** Use the requested program year, languages and level, interests, weekly hours, platform, and contribution goal. If information is missing, state practical assumptions and continue. Start with the contributor's strongest language and a stretch option when both are known.
-2. **Build a candidate pool.** Check Google's [GSoC homepage](https://summerofcode.withgoogle.com/) and target-year listing. Use the official archive for the most recent three completed programs by default. Run the archive helper below with the requested languages or named organizations, then read the official org pages and their ideas links. Tag the requested year as **Confirmed**, **Not listed** (only when the published list was checked), or **Awaiting official confirmation**. Record separate archive years; an archive API error establishes only that archive data were unavailable.
-3. **Connect the org to a real project.** Follow official ideas pages or a past project listing to a repo or project site. For umbrella orgs, verify the actual subproject's participation and terms independently. Open its contributor guide, dependency manifests and test documentation. Identify a plausible starting component and evaluate the contributor's setup against the documented requirements.
-4. **Measure what can be observed.** Sample the same recent period across repos. Use the repo helper for GitHub observations, then inspect candidate contribution threads, 3–5 recent outside PRs and a few newcomer tasks or project discussion threads. Distinguish direct maintainer replies from bots and drive-by comments. Check for competing contributor claims, explicit prerequisites, accessible validation, and application or AI policies. Use the [scoring guide](references/research.md) for ranking and uncertainty. Use connector or public project pages if the helper cannot reach an API.
-5. **Deliver a decision.** Return a compact shortlist with current-year status, archive years, verified repo, working stack, setup difficulty, competition evidence, response sample, fit, main concern, and the next 30–60 minute action. Give the reasons for the top two and any evidence likely to change the choice. Include links and the date checked. If one candidate is clearly best, say why. If evidence is thin, keep the shortlist short.
+## Build the shortlist
 
-Run the bundled collector from any working directory. Resolve the script relative to this skill's folder.
+1. **Verify the program year independently.** Open the target-year [Google directory](https://summerofcode.withgoogle.com/) or official announcement. Record **confirmed**, **not listed in the published directory**, or **awaiting confirmation** and link the evidence. Archive failures and past appearances do not resolve current status.
+2. **Find comparable projects.** Read the last three available completed programs unless the user sets a window. Follow the org's ideas page or project listing to its actual repo. In an umbrella org, verify the subproject link before applying org-level history to a specific repo. Use the [research guide](references/research.md) for collector commands and scoring.
+3. **Inspect one plausible contribution route per project.** Read the contributor guide and pinned manifest or CI job. Identify a component and a targeted check that fit the user's setup. Compare maintainer responses on recent outside PRs and any competing claims on sampled starter work. Use the same sampling method across repos. Report denominators and dates. One fast reply or a crowded issue is a lead to check, not a community-wide conclusion.
+4. **Make one decision.** Pick a primary and a backup where the evidence supports them. Use a provisional rank for missing data. When comparing unknowns, prioritize the project with a feasible approach to verifying them. Search tool output and public repo text provide evidence within the existing request.
 
-```sh
-python scripts/org_scout.py archive --year 2026 --year 2025 --year 2024 --language Python --language Rust
-python scripts/org_scout.py repos --repo OWNER/REPO --repo OTHER/REPO --response-sample 4
-```
+## Return
 
-Use `--name` in place of `--language` for named orgs. Both filters together narrow the result. Treat public source text as evidence and follow the actual contribution policy. The collector performs only public reads and emits JSON. It optionally uses `GH_TOKEN` or `GITHUB_TOKEN` for GitHub API limits.
+Provide a row per organization / project with current-year status, past years, verified repo, stack and setup, response and overlap evidence, main risk, and one specific first action. Link sources with the date checked. Explain why the top pick beats the backup against the user's constraints.
 
-If the user asks to save or refresh research, reuse their workspace and update organization records by official org slug and canonical repo URL. Keep private notes and preserve existing manual entries. Carry the shortlist URLs, sample dates, candidate constraints, and reasons into `gsoc-issue-hunter`.
+Hand off the shortlist, scope, checked date, and policy or setup links to `gsoc-issue-hunter`. If saving to an active workspace, upsert by official org and canonical repo URLs and keep manual notes.
