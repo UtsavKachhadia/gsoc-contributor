@@ -1,43 +1,48 @@
-# GSoC Contributor for Codex
+# GSoC Intelligence for Codex
 
-A Codex plugin for researching open source organizations, finding a realistic first issue, preparing a tested pull request, and getting to know the project community. It works for any GSoC year and for open source contributions outside GSoC.
+Eight specialized skills for choosing a Google Summer of Code organization, making a contribution you understand, and following up with its community. Use `$gsoc-intelligence` to coordinate the workflow or invoke each skill independently.
 
 ## Install
 
-Run these commands in a terminal with a current Codex CLI:
+Run in a terminal with a current Codex CLI:
 
 ```sh
 codex plugin marketplace add UtsavKachhadia/gsoc-contributor
 codex plugin add gsoc-contributor@gsoc-contributor-tools
 ```
 
-In the ChatGPT desktop app, open Codex, select **Add plugin marketplace**, and enter `UtsavKachhadia/gsoc-contributor`. Choose **Open Source Contributor Tools**, then install **GSoC Contributor**. Start a new Codex conversation after installation.
+In Codex desktop, choose **Add plugin marketplace**, enter `UtsavKachhadia/gsoc-contributor`, and install **GSoC Intelligence** from **Open Source Contributor Tools**. Start a new conversation.
 
-To install from a clone or extracted ZIP, run this from the folder containing this README. Use `.` for the marketplace source and keep the folder in a stable location.
+For an existing install, refresh the Git marketplace and install the updated package:
 
 ```sh
-codex plugin marketplace add .
+codex plugin marketplace upgrade gsoc-contributor-tools
 codex plugin add gsoc-contributor@gsoc-contributor-tools
 ```
 
-[Codex plugin setup documentation](https://developers.openai.com/plugins/build/plugins)
+[Codex plugin documentation](https://developers.openai.com/plugins/build/plugins)
 
-## Use in Codex
+## Skills
 
-| Skill | Example prompt |
+| Skill | Result |
 | --- | --- |
-| `scout-issues` | “Find three GSoC 2027 leads for Python and Rust. Verify whether the organizations are confirmed for 2027, check for competing PRs, and rank the easiest issues to test locally.” |
-| `prepare-pr` | “For OWNER/REPO issue #123, explain the proposed approach, implement the patch locally, run the targeted tests, and draft the PR description.” |
-| `maintainer-outreach` | “Find this project's preferred contributor channel and draft a short message asking whether issue #123 is available.” |
+| `$gsoc-org-scout` | Primary and backup targets based on GSoC history, repo activity, observed response time, complexity and fit. |
+| `$gsoc-issue-hunter` | Ranked issues with ownership checks, open PR references, likely files and a validation plan. |
+| `$gsoc-repo-intelligence` | Code walkthrough at a pinned revision, contribution policies and exact test commands. |
+| `$gsoc-solution-engineer` | Reproduction, root cause, local patch and before/after tests. |
+| `$gsoc-pr-reviewer` | Maintainer-style findings and a PR draft ready for your approval. |
+| `$gsoc-community-intelligence` | Verified maintainers, historical mentors, and official project channels. |
+| `$gsoc-networking` | Useful threads to join and a personalized draft tied to real technical work. |
+| `$gsoc-monitor` | Changes to watched issues, PRs, releases, repository activity and announcement feeds. |
 
-Use these prompts in natural language or select the corresponding plugin skill from Codex's skill picker. To publish a PR, ask Codex to open it and specify the target. For a message you want Codex to send, specify the destination and approve the text or provide the exact text to send.
+Example prompt: “Use `$gsoc-org-scout` to compare three projects for GSoC 2027. I'm stronger in Python and learning Rust. Give me a primary and backup, verify historical participation, and tell me which checkout I could realistically test this weekend.”
 
-## Requirements
+Use `$gsoc-intelligence` to initialize a private project workspace and retain org, issue, contact, PR, and research records. The monitor seeds a local baseline and reports changes between checks. Background monitoring requires an available scheduler and shared access to that state. Ask for a cadence and notification conditions when you want a recurring check.
 
-Public research can use Codex web access or a GitHub connection. For full GitHub workflows in a local environment, install Git and [GitHub CLI](https://cli.github.com/), then run `gh auth login`. Local builds also need the upstream project's toolchain. Discord and LinkedIn work with verified public sources and message drafts by default. Sending through those services requires a supported connection and an explicit request. The plugin bundles workflow skills and relies on the tools available in your Codex environment.
+### Requirements
 
-This is an independent community tool for contributors. Google Summer of Code is a program run by Google.
+The collectors use Python 3 and public GSoC and GitHub endpoints. GitHub collectors can use an optional `GH_TOKEN` or `GITHUB_TOKEN` to raise API limits. The workflow also supports the GitHub tools available in Codex. Local builds need Git and the upstream toolchain. External posting and PR publication require the user's explicit request and a supported authenticated connection.
 
-## License
+This is an independent community tool. Google Summer of Code is a program run by Google.
 
 MIT. See [LICENSE](LICENSE).

@@ -1,0 +1,4 @@
+interface:
+  display_name: "GSoC Issue Hunter"
+  short_description: "Find feasible issues and check competing work"
+  default_prompt: "Use $gsoc-issue-hunter to find two issues I could realistically contribute to and verify whether someone is already working on them."

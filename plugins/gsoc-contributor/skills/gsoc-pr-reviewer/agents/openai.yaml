@@ -1,0 +1,4 @@
+interface:
+  display_name: "GSoC Pull Request Reviewer"
+  short_description: "Review a patch and prepare it for upstream approval"
+  default_prompt: "Use $gsoc-pr-reviewer to review my diff as a maintainer and draft the PR for my approval."

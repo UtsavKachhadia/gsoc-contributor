@@ -1,0 +1,4 @@
+interface:
+  display_name: "GSoC Community Intelligence"
+  short_description: "Verify project people, mentor roles, and channels"
+  default_prompt: "Use $gsoc-community-intelligence to find the official newcomer channel and verify who works on the component I am targeting."

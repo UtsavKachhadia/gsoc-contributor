@@ -1,0 +1,4 @@
+interface:
+  display_name: "GSoC Organization Scout"
+  short_description: "Rank GSoC organizations using live repo and archive evidence"
+  default_prompt: "Use $gsoc-org-scout to find a primary and backup GSoC organization for my languages, experience, and available time."
