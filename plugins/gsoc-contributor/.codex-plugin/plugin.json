@@ -1,0 +1,23 @@
+{
+  "name": "gsoc-contributor",
+  "version": "1.0.0",
+  "description": "Find suitable GSoC and open source issues, develop and test focused fixes, and draft outreach for project communities.",
+  "skills": "./skills/",
+  "license": "MIT",
+  "interface": {
+    "displayName": "GSoC Contributor",
+    "shortDescription": "Find, fix, and discuss open source issues.",
+    "longDescription": "Research GSoC organizations and GitHub issues, prepare tested changes and pull requests, and draft messages for maintainers and project communities.",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Find three verified beginner-friendly issues for a Python contributor preparing for GSoC.",
+      "Investigate this GitHub issue and prepare a focused fix with tests.",
+      "Find this project's preferred contributor channel and draft a message about my issue."
+    ]
+  },
+  "repository": "https://github.com/UtsavKachhadia/gsoc-contributor"
+}

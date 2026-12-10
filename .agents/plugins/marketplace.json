@@ -1,0 +1,20 @@
+{
+  "name": "gsoc-contributor-tools",
+  "interface": {
+    "displayName": "Open Source Contributor Tools"
+  },
+  "plugins": [
+    {
+      "name": "gsoc-contributor",
+      "source": {
+        "source": "local",
+        "path": "./plugins/gsoc-contributor"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

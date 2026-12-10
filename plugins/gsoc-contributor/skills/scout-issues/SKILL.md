@@ -1,0 +1,14 @@
+---
+name: scout-issues
+description: Research and rank Google Summer of Code (GSoC) organizations and GitHub projects. Find verified good first issues, help wanted issues, and realistic first pull requests based on a contributor's languages, interests, time, and experience. Use for org shortlists, issue availability checks, comparing contribution targets, and refreshing a contribution tracker.
+---
+
+# Scout open source issues
+
+1. Use the requested program year, skills, domains, time budget, and organization or repo list. If the languages or level are missing, use known preferences or a broad beginner-friendly search and state the scope. For general open source requests, skip program eligibility checks.
+2. For GSoC, check Google's official program page and organization listings for the requested year. If the official list is unavailable, use the [past programs archive](https://summerofcode.withgoogle.com/archive) and label every org **Past participant** with its listed year. Use **Confirmed for <year>** only with the current official listing. Label project self-announcements separately and verify each repo's relationship to its org from an official project or organization source.
+3. Prefer a GitHub connector or authenticated GitHub CLI for issues, comments, and PRs. Use public project pages when tools or auth are unavailable. Read [research.md](references/research.md) for search and ranking. Use primary project pages to resolve conflicting results, and mark unavailable checks as unknown.
+4. For shortlisted issues, read the full issue and recent comments, inspect assignment and linked PRs including drafts, and search the repo for competing work by issue number and title or feature terms. GitHub's assignee field alone misses claims in comments and competing PRs. Check the contribution guide, code of conduct, any rules about AI assistance, and the project's preferred way to claim a task. Check for a maintainer-approved scope, an accessible setup, and recent reviews of contributor PRs.
+5. Return up to the requested number of verified opportunities, with links and the date checked. Include repo and issue, program status, availability, fit, a likely first code or docs location if verified, how to validate the change, estimated effort with assumptions, and the next step. Distinguish available, ask first, and uncertain candidates. If every lead is blocked, name the blockers and report what was searched.
+
+When asked to save or refresh a tracker, use the user's existing format or a Markdown table. Key entries by canonical issue URL, preserve manual notes, and record status, last checked, next action, evidence links, and any PR URL. Research is read-only on external services. For a chosen issue, use the plugin's `prepare-pr` skill for coding or `maintainer-outreach` for a message.
